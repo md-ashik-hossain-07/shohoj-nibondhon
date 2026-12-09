@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>জন্ম সনদ সংশোধন — Mobile (Redesign)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--green:#006a4e;--dark:#004d38;--tint:#e6f4ea;--red:#f42a41;--amber-bg:#fff8e1;--amber:#ffc107;--amber-tx:#7a5c00;--tx:#1a1a1a;--tx2:#5f6368;--bd:#dadce0;--bg:#f8f9fa}
+body{font-family:'Hind Siliguri',sans-serif;color:var(--tx);background:var(--bg);font-size:16px;line-height:1.6;width:390px;margin:0 auto}
+a{text-decoration:none;color:inherit}
+.govbar{background:var(--dark);color:#fff;font-size:12.5px;padding:8px 16px;display:flex;justify-content:space-between;align-items:center}
+.govbar .y{color:#ffd54f;font-weight:700}
+header{background:#fff;border-bottom:1px solid var(--bd);padding:12px 16px;display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;flex:none}
+.logo i{width:17px;height:17px;border-radius:50%;background:var(--red);display:block}
+.brand h1{font-size:17.5px;line-height:1.25;color:var(--dark);font-weight:700;white-space:nowrap}
+.brand p{font-size:11.5px;color:var(--tx2);white-space:nowrap}
+.hamb{margin-left:auto;width:48px;height:48px;border:1.5px solid var(--bd);border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.acc{background:#fff;border-bottom:1px solid var(--bd);padding:8px 16px;display:flex;gap:8px;align-items:center}
+.acc .lbl{font-size:12.5px;color:var(--tx2);font-weight:500;white-space:nowrap}
+.pill{border:1.5px solid var(--green);color:var(--green);background:#fff;border-radius:999px;font-weight:600;font-size:13px;height:38px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pill.solid{background:var(--green);color:#fff}
+.btn{font-family:inherit;font-weight:600;font-size:16.5px;border-radius:12px;min-height:52px;padding:12px 20px;cursor:pointer;border:1.5px solid var(--green);display:inline-flex;align-items:center;justify-content:center}
+.btn.p{background:var(--green);color:#fff}
+.btn.s{background:#fff;color:var(--green)}
+.btn.block{width:100%}
+.main{padding:18px 16px 0}
+.crumb{font-size:13px;color:var(--tx2)}
+.crumb b{color:var(--green);font-weight:600}
+h2.title{font-size:25px;color:var(--dark);font-weight:700;line-height:1.35;margin-top:6px}
+.intro{font-size:15px;color:#3c4043;margin-top:6px}
+.sumstrip{display:flex;gap:10px;margin-top:14px}
+.sumstrip .si{flex:1;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;text-align:center}
+.sumstrip .si b{display:block;font-size:16px;color:var(--green)}
+.sumstrip .si span{font-size:12px;color:var(--tx2)}
+/* stepper */
+.stepper{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:16px 12px 12px;display:flex;margin-top:14px}
+.stp{flex:1;text-align:center;position:relative}
+.stp .dot{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--bd);background:#fff;color:var(--tx2);font-weight:700;font-size:14.5px;display:flex;align-items:center;justify-content:center;margin:0 auto;position:relative;z-index:1}
+.stp.on .dot{background:var(--green);border-color:var(--green);color:#fff}
+.stp .lb{font-size:11.5px;font-weight:600;margin-top:6px;color:var(--tx2);line-height:1.35}
+.stp.on .lb{color:var(--dark)}
+.stp::before{content:'';position:absolute;top:17px;left:-50%;width:100%;border-top:2.5px dashed var(--bd)}
+.stp:first-child::before{display:none}
+.card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:18px 16px;margin-top:16px}
+.card h3{font-size:18.5px;color:var(--dark);font-weight:700}
+.card .cs{font-size:13.5px;color:var(--tx2);margin-top:3px;line-height:1.6}
+.type{border:2px solid var(--bd);border-radius:14px;padding:14px 15px;position:relative;margin-top:12px}
+.type.sel{border-color:var(--green);background:#f4faf6}
+.type .tick{position:absolute;top:11px;right:11px;width:23px;height:23px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.type .radio{position:absolute;top:11px;right:11px;width:21px;height:21px;border-radius:50%;border:2px solid var(--bd)}
+.type h4{font-size:16px;font-weight:600;padding-right:28px}
+.type p{font-size:13px;color:var(--tx2);margin-top:2px}
+.type .tf{display:inline-block;background:var(--tint);color:var(--dark);font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px;margin-top:8px}
+.field{margin-top:14px}
+.field label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.field input{font-family:inherit;font-size:16px;border:1.5px solid var(--bd);border-radius:12px;height:52px;padding:10px 14px;width:100%}
+.field .hint{font-size:12.5px;color:var(--tx2);margin-top:5px}
+.otp-note{display:flex;gap:9px;background:var(--tint);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:13.5px;color:var(--dark)}
+.otp-note b{color:var(--green)}
+/* compare blocks */
+.cmpb{border:1px solid var(--bd);border-radius:12px;padding:13px 14px;margin-top:12px}
+.cmpb .fl{font-size:13px;font-weight:700;color:var(--dark);margin-bottom:8px}
+.cmpb .old{background:#fdf3f2;color:#b3261e;border-radius:9px;padding:8px 12px;font-size:15px}
+.cmpb .arrw{text-align:center;color:var(--tx2);font-size:15px;line-height:1.3}
+.cmpb .new{background:#f4faf6;color:var(--dark);font-weight:600;border-radius:9px;padding:8px 12px;font-size:15px}
+.cmpb .same{background:#f8f9fa;color:var(--tx);border-radius:9px;padding:8px 12px;font-size:15px}
+.diff{background:#f42a41;color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.ok-note{display:flex;gap:9px;margin-top:13px;font-size:13.5px;color:var(--dark)}
+.ok-note .okic{width:23px;height:23px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12.5px;flex:none;margin-top:1px}
+.doc{display:flex;align-items:center;gap:11px;border:1px solid var(--bd);border-radius:12px;padding:12px 13px;margin-top:11px}
+.doc .dic{width:40px;height:40px;border-radius:10px;background:var(--tint);color:var(--green);display:flex;align-items:center;justify-content:center;flex:none}
+.doc h4{font-size:14.5px;font-weight:600;line-height:1.4}
+.doc p{font-size:12px;color:var(--tx2)}
+.doc .btn{margin-left:auto;min-height:42px;padding:7px 13px;font-size:13.5px;flex:none}
+.doc .done{margin-left:auto;color:var(--green);font-weight:700;font-size:13px;flex:none;text-align:right}
+.mini-warn{background:var(--amber-bg);border:1.5px solid var(--amber);border-radius:14px;padding:14px 15px;font-size:13.5px;color:#4e3f00;margin-top:16px}
+.mini-warn h4{color:var(--amber-tx);font-size:15px;margin-bottom:3px}
+.rel li{list-style:none;display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--bd);font-size:14.5px;font-weight:500}
+.rel li:last-child{border-bottom:none}
+.big-num{font-size:29px;font-weight:700;color:var(--green)}
+footer{background:var(--dark);color:#dcefe4;margin-top:30px;padding:26px 16px 108px}
+footer h4{color:#fff;font-size:15.5px;margin:16px 0 7px}
+footer li{list-style:none;font-size:13.5px;padding:3px 0;color:#bcd8c8}
+footer p{font-size:13px;color:#bcd8c8;line-height:1.7}
+footer .copy{border-top:1px solid rgba(255,255,255,.18);margin-top:18px;padding-top:13px;font-size:11.5px;color:#9dc3ae}
+.sticky{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:390px;background:#fff;border-top:1px solid var(--bd);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:10px 16px 14px;display:flex;gap:10px;align-items:center;z-index:5}
+.sticky .feebox{flex:none}
+.sticky .feebox span{font-size:11.5px;color:var(--tx2);display:block;line-height:1.2}
+.sticky .feebox b{font-size:19px;color:var(--green)}
+.sticky .btn{flex:1;min-height:52px;font-size:15.5px;padding:10px 8px}
+</style>
+</head>
+<body>
+
+<div class="govbar"><span>গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span><span>হেল্পলাইন <span class="y">৩৩৩</span> · EN</span></div>
+
+<header>
+  <div class="logo"><i></i></div>
+  <div class="brand"><h1>জন্ম ও মৃত্যু নিবন্ধন</h1><p>রেজিস্ট্রার জেনারেলের কার্যালয়</p></div>
+  <div class="hamb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#004d38" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></div>
+</header>
+
+<div class="acc"><span class="lbl">সহজ ব্যবহার:</span><a class="pill" style="width:46px;padding:0">অ−</a><a class="pill" style="width:46px;padding:0">অ+</a><a class="pill">Contrast</a><a class="pill solid">সহজ মোড</a></div>
+
+<div class="main">
+  <div class="crumb">হোম › সেবাসমূহ › <b>জন্ম সনদ সংশোধন</b></div>
+  <h2 class="title">জন্ম সনদ সংশোধন</h2>
+  <p class="intro">কোন তথ্য ভুল, প্রমাণ কী লাগবে, ফি কত — শুরু করার আগেই জেনে নিন। মোট ৪ ধাপ।</p>
+
+  <div class="sumstrip">
+    <div class="si"><b>৫০–১০০ টাকা</b><span>সরকারি ফি</span></div>
+    <div class="si"><b>৪ ধাপ</b><span>অনলাইন ৩টি</span></div>
+    <div class="si"><b>শেষে অফিসে</b><span>জমা ও সংগ্রহ</span></div>
+  </div>
+
+  <div class="stepper">
+    <div class="stp on"><div class="dot">১</div><div class="lb">কোন তথ্য ভুল</div></div>
+    <div class="stp"><div class="dot">২</div><div class="lb">প্রমাণ আপলোড</div></div>
+    <div class="stp"><div class="dot">৩</div><div class="lb">ফি পরিশোধ</div></div>
+    <div class="stp"><div class="dot">৪</div><div class="lb">জমা ও Tracking</div></div>
+  </div>
+
+  <div class="card">
+    <h3>ধাপ ১ — কোন তথ্য সংশোধন করতে চান?</h3>
+    <p class="cs">একটি বেছে নিন — ফি ও প্রমাণ পাশেই দেওয়া আছে।</p>
+    <div class="type sel"><span class="tick">✓</span><h4>নিজের নামের বানান</h4><p>প্রমাণ: SSC সনদ অথবা নিজের NID</p><span class="tf">ফি ৫০ টাকা</span></div>
+    <div class="type"><span class="radio"></span><h4>জন্ম তারিখ</h4><p>প্রমাণ: হাসপাতালের জন্ম সনদ / SSC সনদ</p><span class="tf">ফি ১০০ টাকা</span></div>
+    <div class="type"><span class="radio"></span><h4>বাবা-মায়ের নাম</h4><p>প্রমাণ: বাবা-মায়ের NID কপি</p><span class="tf">ফি ৫০ টাকা</span></div>
+    <div class="type"><span class="radio"></span><h4>ঠিকানা / অন্যান্য</h4><p>প্রমাণ: ইউনিয়ন পরিষদের প্রত্যয়নপত্র</p><span class="tf">ফি ৫০ টাকা</span></div>
+  </div>
+
+  <div class="card">
+    <h3>আগে সনদটি খুঁজে বের করুন</h3>
+    <p class="cs">তথ্য দিলে সিস্টেম পুরনো তথ্য এনে দেখাবে — সব নতুন করে লিখতে হবে না।</p>
+    <div class="field"><label>জন্ম নিবন্ধন নম্বর</label><input placeholder="যেমন: 20042611035847"><p class="hint">সনদের উপরে ডানদিকে ছাপা নম্বরটি</p></div>
+    <div class="field"><label>জন্ম তারিখ</label><input placeholder="দিন / মাস / বছর"><p class="hint">সনদে যেভাবে আছে, ঠিক সেভাবে দিন</p></div>
+    <div class="otp-note"><span>🔒</span><p>ছবির CAPTCHA-এর বদলে মোবাইলে <b>OTP কোড</b> যাবে — কারো সঙ্গে share করবেন না।</p></div>
+    <a class="btn p block" style="margin-top:14px">সনদ খুঁজুন</a>
+  </div>
+
+  <div class="card">
+    <h3>নামটি মিলিয়ে দেখুন</h3>
+    <p class="cs">উপরে সনদে এখন যা আছে, নিচে সঠিকটা। শুধু বদলানো জায়গায় "বদলেছে" চিহ্ন আছে।</p>
+    <div class="cmpb"><div class="fl">নাম (বাংলা)</div><div class="old">মোঃ আশিক হোসেন</div><div class="arrw">↓</div><div class="new">মো. আশিক হোসেন<span class="diff">বদলেছে</span></div></div>
+    <div class="cmpb"><div class="fl">নাম (English)</div><div class="old">Md Ashik Hossan</div><div class="arrw">↓</div><div class="new">Md Ashik Hossain<span class="diff">বদলেছে</span></div></div>
+    <div class="cmpb"><div class="fl">জন্ম তারিখ</div><div class="same">১৪ মার্চ ২০০২ — পরিবর্তন নেই</div></div>
+    <div class="ok-note"><span class="okic">✓</span><p>সঠিক নামটি <b>SSC সনদ ও NID-এর সঙ্গে মিলেছে</b>। English বানান হুবহু একই রাখুন।</p></div>
+  </div>
+
+  <div class="card">
+    <h3>ধাপ ২ — প্রমাণ আপলোড করুন</h3>
+    <p class="cs">ছবি পরিষ্কার ও পড়া যায় এমন হতে হবে (JPG/PDF, সর্বোচ্চ ২ MB)।</p>
+    <div class="doc"><div class="dic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div><div><h4>SSC সনদের স্ক্যান কপি</h4><p>নামের বানানের প্রমাণ</p></div><span class="done">✓ আপলোড<br>হয়েছে</span></div>
+    <div class="doc"><div class="dic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div><div><h4>বর্তমান জন্ম সনদের কপি</h4><p>যে সনদটি সংশোধন হবে</p></div><a class="btn s">আপলোড</a></div>
+    <div class="doc"><div class="dic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16.5c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 9.5h5M14 13.5h5"/></svg></div><div><h4>আবেদনকারীর NID কপি</h4><p>নিজের / অভিভাবকের</p></div><a class="btn s">আপলোড</a></div>
+  </div>
+
+  <div class="mini-warn"><h4>⚠ সতর্ক থাকুন</h4>ভুল বা ভুয়া প্রমাণ দিলে আবেদন বাতিল হবে, ফি ফেরত পাওয়া যাবে না। সরকারি ফি ছাড়া কাউকে অতিরিক্ত টাকা দেবেন না।</div>
+
+  <div class="card"><h3>সমস্যায় পড়লে</h3><div class="big-num" style="margin-top:2px">৩৩৩</div><p style="font-size:13.5px;color:var(--tx2)">জাতীয় হেল্পলাইন — ফ্রি কল, সকাল ৮টা–রাত ১০টা।</p></div>
+
+  <div class="card"><h3>সম্পর্কিত সেবা</h3><ul class="rel"><li>Duplicate সনদ নিন <span>→</span></li><li>সনদ যাচাই করুন <span>→</span></li><li>আবেদনের অবস্থা দেখুন <span>→</span></li><li>নতুন জন্ম নিবন্ধন <span>→</span></li></ul></div>
+</div>
+
+<footer>
+  <div style="display:flex;gap:10px;align-items:center"><div class="logo" style="width:38px;height:38px"><i style="width:15px;height:15px"></i></div><div><h4 style="margin:0">জন্ম ও মৃত্যু নিবন্ধন</h4><p>রেজিস্ট্রার জেনারেলের কার্যালয় · স্থানীয় সরকার বিভাগ</p></div></div>
+  <h4>সেবাসমূহ</h4><ul><li>নতুন জন্ম নিবন্ধন</li><li>জন্ম সনদ সংশোধন</li><li>মৃত্যু নিবন্ধন</li><li>সনদ যাচাই</li><li>Duplicate সনদ</li></ul>
+  <h4>তথ্য ও যোগাযোগ</h4><ul><li>ফি-র তালিকা · আইন ২০০৪ · বিধিমালা ২০১৮</li><li>জাতীয় হেল্পলাইন: ৩৩৩ (ফ্রি)</li><li>সময়: রবি–বৃহস্পতি, সকাল ৯টা–বিকেল ৫টা</li></ul>
+  <div class="copy">কপিরাইট © ২০২৬ রেজিস্ট্রার জেনারেলের কার্যালয়<br>Redesign Concept — UI Design Challenge 2026</div>
+</footer>
+
+<div class="sticky"><div class="feebox"><span>মোট ফি</span><b>৫০ টাকা</b></div><a class="btn p">পরবর্তী ধাপ: ফি পরিশোধ →</a></div>
+
+</body>
+</html>
