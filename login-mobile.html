@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>লগইন / রেজিস্টার — Mobile (Redesign)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--green:#006a4e;--dark:#004d38;--tint:#e6f4ea;--red:#f42a41;--tx:#1a1a1a;--tx2:#5f6368;--bd:#dadce0;--bg:#f8f9fa}
+body{font-family:'Hind Siliguri',sans-serif;color:var(--tx);background:var(--bg);font-size:16px;line-height:1.6;width:390px;margin:0 auto}
+a{text-decoration:none;color:inherit}
+.govbar{background:var(--dark);color:#fff;font-size:12.5px;padding:8px 16px;display:flex;justify-content:space-between;align-items:center}
+.govbar .y{color:#ffd54f;font-weight:700}
+header{background:#fff;border-bottom:1px solid var(--bd);padding:12px 16px;display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;flex:none}
+.logo i{width:17px;height:17px;border-radius:50%;background:var(--red);display:block}
+.brand h1{font-size:17.5px;line-height:1.25;color:var(--dark);font-weight:700;white-space:nowrap}
+.brand p{font-size:11.5px;color:var(--tx2);white-space:nowrap}
+.hamb{margin-left:auto;width:48px;height:48px;border:1.5px solid var(--bd);border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.acc{background:#fff;border-bottom:1px solid var(--bd);padding:8px 16px;display:flex;gap:8px;align-items:center}
+.acc .lbl{font-size:12.5px;color:var(--tx2);font-weight:500;white-space:nowrap}
+.pill{border:1.5px solid var(--green);color:var(--green);background:#fff;border-radius:999px;font-weight:600;font-size:13px;height:38px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pill.solid{background:var(--green);color:#fff}
+.btn{font-family:inherit;font-weight:600;font-size:16.5px;border-radius:12px;min-height:52px;padding:12px 20px;cursor:pointer;border:1.5px solid var(--green);display:inline-flex;align-items:center;justify-content:center}
+.btn.p{background:var(--green);color:#fff}
+.btn.s{background:#fff;color:var(--green)}
+.btn.block{width:100%}
+.main{padding:18px 16px 0}
+.crumb{font-size:13px;color:var(--tx2)}
+.crumb b{color:var(--green);font-weight:600}
+h2.title{font-size:25px;color:var(--dark);font-weight:700;line-height:1.35;margin-top:6px}
+.intro{font-size:15px;color:#3c4043;margin-top:6px}
+.tabs{display:flex;background:#eef1ee;border-radius:13px;padding:4px;margin-top:16px}
+.tabs a{flex:1;text-align:center;font-weight:600;font-size:16px;padding:11px 0;border-radius:10px;color:var(--tx2)}
+.tabs a.on{background:var(--green);color:#fff}
+.card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:18px 16px;margin-top:14px}
+.field{margin-top:14px}
+.field:first-child{margin-top:0}
+.field label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.field input{font-family:inherit;font-size:16px;border:1.5px solid var(--bd);border-radius:12px;height:52px;padding:10px 14px;width:100%}
+.field .hint{font-size:12.5px;color:var(--tx2);margin-top:5px}
+.linkrow{display:flex;justify-content:space-between;margin-top:13px;font-size:14px}
+.linkrow a{color:var(--green);font-weight:600}
+.orline{display:flex;align-items:center;gap:12px;margin-top:16px;color:var(--tx2);font-size:13px}
+.orline::before,.orline::after{content:'';flex:1;border-top:1px solid var(--bd)}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#3c4043;margin-top:14px}
+.check .box{width:21px;height:21px;border-radius:6px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none;margin-top:2px}
+.secure{background:var(--tint);border-radius:14px;padding:14px 15px;margin-top:16px;font-size:13.5px;color:var(--dark);display:flex;gap:10px}
+footer{background:var(--dark);color:#dcefe4;margin-top:28px;padding:26px 16px 30px}
+footer h4{color:#fff;font-size:15.5px;margin:16px 0 7px}
+footer li{list-style:none;font-size:13.5px;padding:3px 0;color:#bcd8c8}
+footer p{font-size:13px;color:#bcd8c8;line-height:1.7}
+footer .copy{border-top:1px solid rgba(255,255,255,.18);margin-top:18px;padding-top:13px;font-size:11.5px;color:#9dc3ae}
+</style>
+</head>
+<body>
+
+<div class="govbar"><span>গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span><span>হেল্পলাইন <span class="y">৩৩৩</span> · EN</span></div>
+
+<header>
+  <div class="logo"><i></i></div>
+  <div class="brand"><h1>জন্ম ও মৃত্যু নিবন্ধন</h1><p>রেজিস্ট্রার জেনারেলের কার্যালয়</p></div>
+  <div class="hamb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#004d38" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></div>
+</header>
+
+<div class="acc"><span class="lbl">সহজ ব্যবহার:</span><a class="pill" style="width:46px;padding:0">অ−</a><a class="pill" style="width:46px;padding:0">অ+</a><a class="pill">Contrast</a><a class="pill solid">সহজ মোড</a></div>
+
+<div class="main">
+  <div class="crumb">হোম › <b>লগইন / রেজিস্টার</b></div>
+  <h2 class="title">আপনার অ্যাকাউন্ট</h2>
+  <p class="intro">অ্যাকাউন্ট থাকলে আবেদন সংরক্ষণ ও অবস্থা দেখা সহজ হয়। অ্যাকাউন্ট ছাড়াও অতিথি হিসেবে আবেদন করা যায়।</p>
+
+  <div class="tabs"><a class="on">লগইন</a><a>রেজিস্টার</a></div>
+
+  <div class="card">
+    <div class="field"><label>মোবাইল নম্বর</label><input placeholder="যেমন: 01XXXXXXXXX"><p class="hint">যে নম্বর দিয়ে রেজিস্টার করেছিলেন</p></div>
+    <div class="field"><label>পাসওয়ার্ড</label><input placeholder="••••••••"></div>
+    <a class="btn p block" style="margin-top:16px">লগইন</a>
+    <div class="linkrow"><span>পাসওয়ার্ড মনে নেই?</span><a href="#">রিসেট করুন</a></div>
+    <div class="orline">অথবা পাসওয়ার্ড ছাড়াই</div>
+    <a class="btn s block" style="margin-top:14px">মোবাইলে OTP দিয়ে লগইন</a>
+    <p style="font-size:13px;color:var(--tx2);margin-top:12px">নম্বরে আসা ৪ সংখ্যার কোড দিলেই লগইন — পাসওয়ার্ড মনে রাখার ঝামেলা নেই।</p>
+  </div>
+
+  <div class="card">
+    <p style="font-weight:700;color:var(--dark);font-size:16.5px">নতুন এখানে? রেজিস্টার করুন</p>
+    <p style="font-size:13.5px;color:var(--tx2);margin-top:2px">রেজিস্টার tab-এ গেলে এই তথ্যগুলো লাগবে:</p>
+    <div class="field"><label>আপনার নাম</label><input placeholder="NID অনুযায়ী পুরো নাম"></div>
+    <div class="field"><label>মোবাইল নম্বর</label><input placeholder="01XXXXXXXXX"></div>
+    <div class="field"><label>জন্ম তারিখ</label><input placeholder="দিন / মাস / বছর"></div>
+    <div class="field"><label>পাসওয়ার্ড তৈরি করুন</label><input placeholder="কমপক্ষে ৮ অক্ষর, সংখ্যাসহ"></div>
+    <div class="check"><span class="box">✓</span><p><b>শর্তাবলি ও গোপনীয়তা নীতিতে</b> রাজি আছি। রেজিস্টারে মোবাইলে OTP যাবে।</p></div>
+    <a class="btn p block" style="margin-top:16px">রেজিস্টার করুন</a>
+    <p style="font-size:13px;color:var(--tx2);margin-top:12px">NID নম্বর এখন লাগবে না — আবেদনের সময় দরকার হলে চাওয়া হবে।</p>
+  </div>
+
+  <div class="secure"><span>🔒</span><p><b>তথ্য সুরক্ষিত:</b> OTP ও পাসওয়ার্ড কারো সঙ্গে share করবেন না — অফিসের কেউ কখনো এগুলো চায় না। সমস্যায় হেল্পলাইন <b>৩৩৩</b> (ফ্রি)।</p></div>
+</div>
+
+<footer>
+  <div style="display:flex;gap:10px;align-items:center"><div class="logo" style="width:38px;height:38px"><i style="width:15px;height:15px"></i></div><div><h4 style="margin:0">জন্ম ও মৃত্যু নিবন্ধন</h4><p>রেজিস্ট্রার জেনারেলের কার্যালয় · স্থানীয় সরকার বিভাগ</p></div></div>
+  <h4>সেবাসমূহ</h4><ul><li>নতুন জন্ম নিবন্ধন</li><li>জন্ম সনদ সংশোধন</li><li>মৃত্যু নিবন্ধন</li><li>সনদ যাচাই</li><li>Duplicate সনদ</li></ul>
+  <h4>তথ্য ও যোগাযোগ</h4><ul><li>ফি-র তালিকা · আইন ২০০৪ · বিধিমালা ২০১৮</li><li>জাতীয় হেল্পলাইন: ৩৩৩ (ফ্রি)</li><li>সময়: রবি–বৃহস্পতি, সকাল ৯টা–বিকেল ৫টা</li></ul>
+  <div class="copy">কপিরাইট © ২০২৬ রেজিস্ট্রার জেনারেলের কার্যালয়<br>Redesign Concept — UI Design Challenge 2026</div>
+</footer>
+
+</body>
+</html>
