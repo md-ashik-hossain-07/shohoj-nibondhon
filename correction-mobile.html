@@ -174,5 +174,69 @@ footer .copy{border-top:1px solid rgba(255,255,255,.18);margin-top:18px;padding-
 
 <div class="sticky"><div class="feebox"><span>মোট ফি</span><b>৫০ টাকা</b></div><a class="btn p">পরবর্তী ধাপ: ফি পরিশোধ →</a></div>
 
+
+<style>body.hc .card,body.hc .tile,body.hc .type,body.hc input,body.hc .track{border-color:#1a1a1a!important}body.hc{background:#ffffff}</style>
+<script>
+(function(){
+var suf = location.pathname.indexOf('mobile')>-1 ? 'mobile':'desktop';
+var HOME='homepage-'+suf+'.html', CORR='correction-'+suf+'.html', LOGIN='login-'+suf+'.html';
+function toast(msg){var t=document.getElementById('demoToast');if(!t){t=document.createElement('div');t.id='demoToast';t.style.cssText='position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#004d38;color:#fff;padding:13px 22px;border-radius:12px;font-family:inherit;font-size:15px;font-weight:600;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw;text-align:center;line-height:1.5';document.body.appendChild(t);}t.textContent=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},3600);}
+function go(u){location.href=u;}
+function txt(e){return (e.textContent||'').trim();}
+function scrollToText(t){var els=document.querySelectorAll('.sec-h,h2,h3');for(var i=0;i<els.length;i++){if(txt(els[i]).indexOf(t)>-1){els[i].scrollIntoView({behavior:'smooth'});return true;}}return false;}
+document.querySelectorAll('header .btn').forEach(function(b){ if(txt(b)==='লগইন'){ b.addEventListener('click',function(e){e.preventDefault();go(LOGIN);}); }});
+document.querySelectorAll('nav a').forEach(function(a){var s=txt(a);
+ a.addEventListener('click',function(e){e.preventDefault();
+  if(s==='হোম'){go(HOME);}
+  else if(s==='সেবাসমূহ'){scrollToText('সব সেবা');}
+  else if(s.indexOf('ফি')===0){scrollToText('ফি');}
+  else {var f=document.querySelector('footer'); if(f)f.scrollIntoView({behavior:'smooth'});}
+ });});
+document.querySelectorAll('.pill').forEach(function(p){var s=txt(p);
+ p.addEventListener('click',function(e){e.preventDefault();
+  if(s==='অ−'){document.body.style.zoom=0.92;toast('লেখা ছোট করা হয়েছে');}
+  else if(s==='অ'){document.body.style.zoom=1;toast('স্বাভাবিক লেখার আকার');}
+  else if(s==='অ+'){document.body.style.zoom=1.15;toast('লেখা বড় করা হয়েছে');}
+  else if(s.indexOf('Contrast')>-1){document.body.classList.toggle('hc');toast('High Contrast '+(document.body.classList.contains('hc')?'চালু':'বন্ধ'));}
+  else if(s.indexOf('সহজ')>-1){var on=document.body.classList.toggle('easy');document.body.style.zoom=on?1.08:1;toast('সহজ মোড '+(on?'চালু — বড় লেখা':'বন্ধ'));}
+ });});
+document.querySelectorAll('.grid3 .card, .tiles .tile').forEach(function(c){var h=c.querySelector('h3'); if(!h) return; var s=txt(h);
+ c.style.cursor='pointer';
+ c.addEventListener('click',function(){ if(s.indexOf('সংশোধন')>-1){go(CORR);} else {toast('Demo: "'+s+'" সেবার আলাদা পেজ এই prototype-এ নেই — প্রতিযোগিতার inner page হলো সংশোধন');} });});
+document.querySelectorAll('.search .btn, .hero .btn').forEach(function(b){ if(txt(b)!=='খুঁজুন')return;
+ b.addEventListener('click',function(e){e.preventDefault();var inp=document.querySelector('.search input, .searchbox input');var q=inp?inp.value:'';
+  if(q.indexOf('সংশোধন')>-1){go(CORR);} else if(q.indexOf('লগইন')>-1||q.toLowerCase().indexOf('login')>-1){go(LOGIN);} else {scrollToText('সব সেবা'); toast('সেবার তালিকা থেকে বেছে নিন');} });});
+var tb=document.querySelector('.track .btn');
+if(tb){tb.addEventListener('click',function(e){e.preventDefault();var inp=document.querySelector('.track input');var v=inp?inp.value.trim():'';
+ if(!v){toast('আগে tracking নম্বরটি লিখুন');return;}
+ var d=document.getElementById('demoStatus');
+ if(!d){d=document.createElement('div');d.id='demoStatus';d.style.cssText='background:#e6f4ea;border:1.5px solid #006a4e;border-radius:14px;padding:16px 18px;margin-top:14px;font-size:15px;line-height:1.7';document.querySelector('.track').appendChild(d);}
+ d.innerHTML='<b style="color:#004d38">আবেদন: '+v+'</b> (Demo ফলাফল)<br>✓ আবেদন গৃহীত হয়েছে &nbsp;→&nbsp; ✓ অফিসে যাচাই চলছে &nbsp;→&nbsp; ⏳ সনদ প্রস্তুত হলে SMS পাবেন';
+ d.scrollIntoView({behavior:'smooth'});});}
+document.querySelectorAll('.type').forEach(function(t){t.addEventListener('click',function(){
+ document.querySelectorAll('.type').forEach(function(x){x.classList.remove('sel');var tk=x.querySelector('.tick');if(tk){tk.className='radio';tk.textContent='';}});
+ t.classList.add('sel');var r=t.querySelector('.radio');if(r){r.className='tick';r.textContent='✓';}
+ var h=t.querySelector('h4');var fee=(h&&txt(h).indexOf('জন্ম তারিখ')>-1)?'১০০ টাকা':'৫০ টাকা';
+ var amt=document.querySelector('.feebar .amt'); if(amt)amt.textContent=fee;
+ var fb=document.querySelector('.sticky .feebox b'); if(fb)fb.textContent=fee;
+ toast('সংশোধনের ধরন বাছাই হয়েছে — ফি '+fee);});});
+document.querySelectorAll('.doc .btn').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var s=document.createElement('span');s.className='done';s.textContent='✓ আপলোড হয়েছে';b.replaceWith(s);toast('Demo: ফাইল আপলোড হয়েছে');});});
+document.querySelectorAll('.btn').forEach(function(b){var s=txt(b);
+ if(s.indexOf('সনদ খুঁজুন')===0){b.addEventListener('click',function(e){e.preventDefault();scrollToText('নামটি মিলিয়ে');toast('Demo: সনদ পাওয়া গেছে — নিচে তথ্য মিলিয়ে দেখুন');});}
+ else if(s.indexOf('পরবর্তী ধাপ')===0){b.addEventListener('click',function(e){e.preventDefault();toast('Demo: এখানে বিকাশ/কার্ডের পরিশোধ পেজ আসবে');});}
+ else if(s.indexOf('আবেদন শুরু')===0){b.addEventListener('click',function(e){e.preventDefault();scrollToText('সব সেবা');});}
+ else if(s==='লগইন' && b.classList.contains('block')){b.addEventListener('click',function(e){e.preventDefault();toast('Demo: লগইন সফল! হোমপেজে যাচ্ছি...');setTimeout(function(){go(HOME);},1100);});}
+ else if(s==='রেজিস্টার করুন'){b.addEventListener('click',function(e){e.preventDefault();toast('Demo: রেজিস্টার সফল! মোবাইলে OTP পাঠানো হয়েছে');});}
+ else if(s.indexOf('OTP')>-1){b.addEventListener('click',function(e){e.preventDefault();toast('Demo: আপনার মোবাইলে OTP পাঠানো হয়েছে');});}
+});
+document.querySelectorAll('.linkrow a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();toast('Demo: আপনার মোবাইলে OTP পাঠানো হয়েছে');});});
+var tabs=document.querySelectorAll('.tabs a');
+if(tabs.length===2){var cards=document.querySelectorAll('.main .card');
+ function show(idx){tabs.forEach(function(t,i){t.classList.toggle('on',i===idx);});cards.forEach(function(c,i){if(c)c.style.display=(i===idx)?'block':'none';});}
+ tabs.forEach(function(t,i){t.addEventListener('click',function(e){e.preventDefault();show(i);});});
+ show(0);}
+})();
+</script>
+
 </body>
 </html>
